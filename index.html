@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlumeGraph — Parcel-Linked PFAS Liability &amp; Unlisted-Source API</title>
+  <meta name="description" content="Institutional parcel-linked PFAS liability screening, regulatory normalization, and unlisted-source attribution API for commercial real estate and environmental underwriting.">
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-band: #f8fafc;
+      --bg-terminal: #09090b;
+      --bg-terminal-bar: #121215;
+      --ink-primary: #09090b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --border-hairline: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --border-terminal: #27272a;
+      --accent-teal: #0f766e;
+      --accent-teal-hover: #115e59;
+      --risk-critical: #b91c1c;
+      --risk-high: #c2410c;
+      --risk-moderate: #a16207;
+      --risk-low: #15803d;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 3px;
+      --max-width: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background-color: var(--bg-canvas); color: var(--ink-primary); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background-color: var(--bg-canvas); color: var(--ink-primary); overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .risk-critical { color: var(--risk-critical); font-weight: 600; }
+    .risk-high { color: var(--risk-high); font-weight: 600; }
+    .risk-moderate { color: var(--risk-moderate); font-weight: 600; }
+    .risk-low { color: var(--risk-low); font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-sans); font-size: 13px; font-weight: 600; line-height: 1; padding: 11px 16px; border-radius: var(--radius); border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+    .btn-primary { background-color: var(--accent-teal); color: #ffffff; border-color: var(--accent-teal); }
+    .btn-secondary { background-color: var(--bg-canvas); color: var(--ink-primary); border-color: var(--border-strong); }
+    .site-header { position: sticky; top: 0; z-index: 50; background-color: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-primary); white-space: nowrap; }
+    .brand-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-secondary); border-left: 1px solid var(--border-hairline); padding-left: 10px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--ink-secondary); padding: 4px 0; white-space: nowrap; }
+    .nav-cta { padding: 8px 14px; font-size: 12.5px; }
+    .section { padding: 56px 0; border-bottom: 1px solid var(--border-hairline); }
+    .section-band { background-color: var(--bg-band); }
+    .section-header { display: block; margin-bottom: 24px; }
+    .section-header p { margin-top: 8px; }
+    .eyebrow { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); margin-bottom: 6px; }
+    h1, h2, h3 { margin: 0; color: var(--ink-primary); letter-spacing: -0.025em; }
+    h1 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.12; font-weight: 700; max-width: 22ch; }
+    h2 { font-size: clamp(20px, 2.1vw, 24px); line-height: 1.2; font-weight: 700; }
+    p { margin: 0; color: var(--ink-secondary); max-width: 68ch; }
+    .hero { padding: 52px 0 60px; border-bottom: 1px solid var(--border-hairline); background-color: var(--bg-canvas); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 36px; align-items: start; }
+    .hero-meta-line { font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary); margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .hero-copy { margin-top: 16px; font-size: 15px; line-height: 1.6; color: var(--ink-secondary); max-width: 60ch; }
+    .hero-copy strong { color: var(--ink-primary); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-footnote { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-hairline); font-size: 12.5px; color: var(--ink-muted); max-width: 60ch; }
+    .spec-panel { border: 1px solid var(--border-hairline); border-radius: var(--radius); background-color: var(--bg-canvas); overflow: hidden; }
+    .spec-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background-color: var(--bg-band); border-bottom: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-primary); }
+    .status-live { color: var(--risk-low); font-weight: 600; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .spec-table th, .spec-table td { padding: 9px 14px; border-bottom: 1px solid var(--border-hairline); vertical-align: top; }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table th { text-align: left; font-weight: 500; color: var(--ink-secondary); width: 38%; }
+    .spec-table td { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-primary); font-weight: 600; }
+    .spec-val { white-space: nowrap; }
+    .spec-sub { display: block; font-family: var(--font-sans); font-size: 11px; font-weight: 400; color: var(--ink-muted); margin-top: 2px; }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: var(--radius); background-color: var(--bg-canvas); }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .data-table thead th { background-color: var(--bg-band); border-bottom: 1px solid var(--border-hairline); padding: 9px 12px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-secondary); text-align: left; }
+    .data-table thead th.num { text-align: right; }
+    .data-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border-hairline); color: var(--ink-primary); vertical-align: top; }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .cell-muted { color: var(--ink-secondary); font-size: 12px; }
+    .status-note { font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary); }
+    .status-proposed { color: var(--risk-moderate); font-weight: 600; }
+    .console-shell { border: 1px solid var(--border-terminal); border-radius: var(--radius); background-color: var(--bg-terminal); color: #e4e4e7; overflow: hidden; }
+    .console-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; min-height: 42px; background-color: var(--bg-terminal-bar); border-bottom: 1px solid var(--border-terminal); }
+    .console-endpoint { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; color: #f4f4f5; padding: 8px 0; }
+    .http-method { color: #2dd4bf; font-weight: 700; }
+    .console-body { padding: 16px; overflow-x: auto; }
+    .console-pre { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; line-height: 1.55; color: #e4e4e7; white-space: pre; }
+    .econ-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border-hairline); border-top: none; border-radius: 0 0 var(--radius) var(--radius); background-color: var(--bg-band); }
+    .econ-cell { padding: 12px 14px; border-right: 1px solid var(--border-hairline); }
+    .econ-cell:last-child { border-right: none; }
+    .econ-label { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-secondary); margin-bottom: 4px; }
+    .econ-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 700; color: var(--ink-primary); }
+    .econ-val.savings { color: var(--risk-low); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border-hairline); border-radius: var(--radius); background-color: var(--bg-canvas); overflow: hidden; }
+    .pricing-col { padding: 24px 22px; display: flex; flex-direction: column; border-right: 1px solid var(--border-hairline); }
+    .pricing-col:last-child { border-right: none; }
+    .pricing-col-featured { background-color: var(--bg-band); }
+    .tier-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-secondary); }
+    .tier-price { margin-top: 10px; display: flex; align-items: baseline; gap: 6px; }
+    .tier-amount { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink-primary); }
+    .tier-unit { font-family: var(--font-mono); font-size: 12px; color: var(--ink-secondary); }
+    .tier-desc { margin-top: 8px; font-size: 13px; color: var(--ink-secondary); min-height: 40px; }
+    .tier-list { list-style: none; margin: 18px 0 22px; padding: 16px 0 0; border-top: 1px solid var(--border-hairline); display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--ink-primary); flex: 1; }
+    .tier-list li { display: flex; gap: 8px; line-height: 1.4; }
+    .tier-list li::before { content: "-"; font-family: var(--font-mono); color: var(--ink-muted); flex-shrink: 0; }
+    .pricing-col .btn { width: 100%; }
+    .site-footer { padding: 32px 0 40px; background-color: var(--bg-canvas); font-size: 12.5px; color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-secondary); }
+    @media (max-width: 960px) { .hero-grid, .pricing-grid { grid-template-columns: 1fr; } .econ-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pricing-col { border-right: none; border-bottom: 1px solid var(--border-hairline); } }
+    @media (max-width: 680px) { .container { padding: 0 16px; } .nav-inner { flex-wrap: wrap; padding: 10px 0; } .brand-tag { display: none; } .nav-links { order: 3; width: 100%; gap: 16px; padding-top: 8px; border-top: 1px solid var(--border-hairline); overflow-x: auto; } .econ-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">PlumeGraph <span class="brand-tag">RULESET 2026-12-01</span></a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#thresholds">Thresholds</a></li>
+          <li><a href="#api">API</a></li>
+          <li><a href="#benchmark">Benchmark</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="mailto:hello@plumegraph.com?subject=PlumeGraph%2025-Site%20Pilot%20Request">Request 25-Site Pilot</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-meta-line"><span>POST-AUG 18, 2026 D.C. CIRCUIT CERCLA PFOA/PFOS</span><span>API v1.2</span><span>DETERMINISTIC OUTPUT</span></div>
+          <h1>Parcel-Linked PFAS Liability &amp; Unlisted-Source API</h1>
+          <p class="hero-copy">Following the <strong>August 18, 2026 D.C. Circuit decision</strong> upholding CERCLA hazardous-substance designation for PFOA and PFOS, static PDF database radii no longer satisfy institutional acquisition underwriting or All Appropriate Inquiries triage. PlumeGraph resolves each parcel APN against EPA public water service-area polygons, UCMR 5 detections, and unlisted industrial NAICS emitters into a single normalized <span class="mono">ppt (ng/L)</span> liability record.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:hello@plumegraph.com?subject=PlumeGraph%2025-Site%20Pilot%20Request">Request 25-Site Pilot</a>
+            <a class="btn btn-secondary" href="#api">Inspect API Response</a>
+          </div>
+          <p class="hero-footnote">Built for CRE lenders, Phase I ESA teams, and Pollution Legal Liability underwriters screening multi-state industrial, logistics, and flex portfolios.</p>
+        </div>
+        <aside class="spec-panel">
+          <div class="spec-panel-head"><span>Live Coverage &amp; Unit Economics</span><span class="status-live">ACTIVE</span></div>
+          <table class="spec-table"><tbody>
+            <tr><th>Unit Screening Cost</th><td><span class="spec-val">$1.00 / parcel</span><span class="spec-sub">vs. $250-$415 static EDR radius report</span></td></tr>
+            <tr><th>EPA Water Polygons</th><td><span class="spec-val">44K+ CWS / 80K+ NCWS</span><span class="spec-sub">PWSID boundary &amp; UCMR 5 join</span></td></tr>
+            <tr><th>Active Ruleset</th><td><span class="spec-val">2026-12-01</span><span class="spec-sub">Federal EPA, NJDEP, MI EGLE, NYSDEC, PADEP, CA SWRCB</span></td></tr>
+            <tr><th>Unlisted-Source Layer</th><td><span class="spec-val">EPA ECHO / NAICS</span><span class="spec-sub">AFFF, chrome plating, landfills, WWTPs</span></td></tr>
+            <tr><th>Normalization Unit</th><td><span class="spec-val">ppt (ng/L)</span><span class="spec-sub">ug/L, mg/L, ng/L deterministic conversion</span></td></tr>
+            <tr><th>Delivery Formats</th><td><span class="spec-val">JSON / CSV / HTML</span><span class="spec-sub">Statute &amp; registry provenance URLs</span></td></tr>
+          </tbody></table>
+        </aside>
+      </div>
+    </section>
+    <section id="thresholds" class="section section-band">
+      <div class="container">
+        <div class="section-header"><span class="eyebrow">01 / Regulatory Normalization Matrix</span><h2>Multi-Jurisdiction Threshold Engine</h2><p>Laboratory detections and statutory limits normalize to <span class="mono">ppt (ng/L)</span> under pinned ruleset <span class="mono">2026-12-01</span>, separating enforceable MCLs from proposed federal rescissions and state notification or response levels.</p></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Jurisdiction</th><th>Analyte Scope</th><th>Standard &amp; Status</th><th class="num">Normalized Limit (ppt)</th><th>Engine Handling</th></tr></thead><tbody>
+          <tr><td><strong>Federal EPA</strong><br><span class="cell-muted">SDWA + CERCLA</span></td><td class="mono">PFOA, PFOS</td><td>Enforceable MCL<br><span class="status-note">Active Final Rule</span></td><td class="num">4.0</td><td class="cell-muted">Primary federal exceedance denominator; CERCLA liability floor.</td></tr>
+          <tr><td><strong>Federal EPA</strong><br><span class="cell-muted">SDWA Secondary</span></td><td class="mono">PFHxS, PFNA, HFPO-DA; HI</td><td>Codified MCL / HI<br><span class="status-note status-proposed">Proposed Rescission</span></td><td class="num">10.0 / HI 1.0</td><td class="cell-muted">Flagged separately under proposed_rescission; HI requires &ge;2 detects.</td></tr>
+          <tr><td><strong>NJDEP</strong><br><span class="cell-muted">New Jersey</span></td><td class="mono">PFOA / PFOS / PFNA</td><td>Enforceable MCL &amp; GWQS<br><span class="status-note">Active (+Jun 2026 Soil)</span></td><td class="num">14 / 13 / 13</td><td class="cell-muted">Evaluated alongside Federal 4.0 ppt; stricter binding limit governs.</td></tr>
+          <tr><td><strong>MI EGLE</strong><br><span class="cell-muted">Michigan</span></td><td class="mono">PFNA / PFOA / PFOS / PFHxS</td><td>Enforceable State MCL<br><span class="status-note">Active (~2,700 PWS)</span></td><td class="num">6 / 8 / 16 / 51</td><td class="cell-muted">Includes HFPO-DA (370), PFBS (420), PFHxA (400,000) ppt.</td></tr>
+          <tr><td><strong>NYSDEC</strong><br><span class="cell-muted">New York</span></td><td class="mono">PFOA / PFOS</td><td>Enforceable State MCL<br><span class="status-note">Active</span></td><td class="num">10.0 / 10.0</td><td class="cell-muted">Evaluated alongside Federal 4.0 ppt; stricter binding limit governs.</td></tr>
+          <tr><td><strong>PADEP</strong><br><span class="cell-muted">Pennsylvania</span></td><td class="mono">PFOA / PFOS</td><td>Enforceable State MCL<br><span class="status-note">Active</span></td><td class="num">14.0 / 18.0</td><td class="cell-muted">Evaluated alongside Federal 4.0 ppt; stricter binding limit governs.</td></tr>
+          <tr><td><strong>CA SWRCB</strong><br><span class="cell-muted">California</span></td><td class="mono">PFOA / PFOS / PFHxS</td><td>Advisory NL / RL<br><span class="status-note">Revised Oct 2025</span></td><td class="num">NL 4/4/3 &middot; RL 10/40/10</td><td class="cell-muted">NL triggers Moderate tier; RL exceedance triggers High tier.</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+    <section id="api" class="section">
+      <div class="container">
+        <div class="section-header"><span class="eyebrow">02 / API Contract</span><h2>Batch Portfolio Screening Endpoint</h2><p>Screen up to <span class="mono">500</span> parcels per synchronous request. Every response includes normalized max <span class="mono">ppt</span>, statute provenance URLs, and unlisted ECHO/NAICS proximity decay scores.</p></div>
+        <div class="console-shell"><div class="console-bar"><div class="console-endpoint"><span class="http-method">POST</span><span>/v1/pfas/portfolio-screen</span></div></div><div class="console-body"><pre class="console-pre">{
+  "request_id": "scr_01JEG8X9K2M4N7P0",
+  "portfolio_id": "cre-fund-iv-2026q4",
+  "regulatory_ruleset_version": "2026-12-01",
+  "billing": { "parcels_screened": 5, "estimated_bill_usd": 5.00 },
+  "summary": { "total_parcels": 5, "tier_counts": { "CRITICAL": 1, "HIGH": 2, "MODERATE": 1, "LOW": 1 } },
+  "results": [{
+    "client_ref": "BERGEN-IND-001",
+    "parcel_uid": "NJ:34003:0223-00014-0000-00002",
+    "risk_tier": "HIGH",
+    "max_pfas_ppt": { "analyte": "PFOA", "value_ppt": 11.4 },
+    "pws_linkage": { "pwsid": "NJ0238001", "pws_name": "VEOLIA WATER NJ", "boundary_tier": 1 },
+    "regulatory_exceedances": [{ "jurisdiction": "US_EPA", "contaminant": "PFOA", "threshold_ppt": 4.0, "measured_ppt": 11.4, "exceedance_ratio": 2.85 }],
+    "unlisted_industrial_sources": { "composite_score": 71.2, "nearby_count": 1, "top_sector": "CHROME_PLATING" }
+  }]
+}</pre></div></div>
+      </div>
+    </section>
+    <section id="benchmark" class="section section-band">
+      <div class="container">
+        <div class="section-header"><span class="eyebrow">03 / 5-Property Illustrative Benchmark</span><h2>Portfolio Output &amp; Cost Comparison</h2><p>Illustrative cross-state industrial sample across CA, MI, and NJ comparing PlumeGraph normalized output against static EDR database screen pricing (<span class="mono">$375/site</span>).</p></div>
+        <div class="table-wrap" style="border-radius: 3px 3px 0 0;"><table class="data-table"><thead><tr><th>Asset Ref / Market</th><th>Tier</th><th class="num">Max (ppt)</th><th>Exceedance &amp; PWSID</th><th>Unlisted Source (ECHO/NAICS)</th><th class="num">Score</th></tr></thead><tbody>
+          <tr><td><strong class="mono">SOCAL-WARE-003</strong><br><span class="cell-muted">Rancho Dominguez, CA</span></td><td><span class="mono risk-critical">CRITICAL</span></td><td class="num">18.0</td><td>CA RL (10.0) + EPA MCL &middot; <span class="mono">CA1910067</span></td><td class="cell-muted">Metal Finishing / Landfill (220m)</td><td class="num">74.8</td></tr>
+          <tr><td><strong class="mono">BERGEN-IND-001</strong><br><span class="cell-muted">Hackensack, NJ</span></td><td><span class="mono risk-high">HIGH</span></td><td class="num">11.4</td><td>EPA MCL PFOA 2.85x &middot; <span class="mono">NJ0238001</span></td><td class="cell-muted">Chrome Plating (NAICS 332813, 142m)</td><td class="num">71.2</td></tr>
+          <tr><td><strong class="mono">KENT-LOG-002</strong><br><span class="cell-muted">Grand Rapids, MI</span></td><td><span class="mono risk-high">HIGH</span></td><td class="num">7.2</td><td>MI MCL PFNA + HI 1.12 &middot; <span class="mono">MI0002790</span></td><td class="cell-muted">Airport AFFF Corridor (610m)</td><td class="num">44.3</td></tr>
+          <tr><td><strong class="mono">EDISON-FLEX-004</strong><br><span class="cell-muted">Edison, NJ</span></td><td><span class="mono risk-moderate">MODERATE</span></td><td class="num">3.1</td><td>Detect &lt; MCL &middot; <span class="mono">NJ1205001</span></td><td class="cell-muted">Paper Coating (NAICS 322220, 790m)</td><td class="num">27.9</td></tr>
+          <tr><td><strong class="mono">ONTARIO-DIST-005</strong><br><span class="cell-muted">Ontario, CA</span></td><td><span class="mono risk-low">LOW</span></td><td class="num">&lt; MRL</td><td>Non-Detect &middot; <span class="mono">CA3610034</span></td><td class="cell-muted">No high-risk NAICS within 1,609m</td><td class="num">12.4</td></tr>
+        </tbody></table></div>
+        <div class="econ-strip">
+          <div class="econ-cell"><span class="econ-label">Parcels Screened</span><span class="econ-val">5 (CA, MI, NJ)</span></div>
+          <div class="econ-cell"><span class="econ-label">Static EDR Equiv.</span><span class="econ-val">$1,875.00</span></div>
+          <div class="econ-cell"><span class="econ-label">PlumeGraph API</span><span class="econ-val">$5.00</span></div>
+          <div class="econ-cell"><span class="econ-label">Unit Cost Reduction</span><span class="econ-val savings">99.7%</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header"><span class="eyebrow">04 / Transparent Commercial Terms</span><h2>Zero Opaque Enterprise Minimums</h2><p>Validate hit rates and unlisted-source attribution on 25 of your own addresses at zero cost before committing to pay-as-you-go API volume.</p></div>
+        <div class="pricing-grid">
+          <div class="pricing-col"><span class="tier-label">Pilot Audit</span><div class="tier-price"><span class="tier-amount">$0</span><span class="tier-unit">/ 25 parcels</span></div><p class="tier-desc">Benchmark PlumeGraph against recent Phase I ESAs or PLL submissions.</p><ul class="tier-list"><li>CA, MI, NJ, NY, PA registries + national EPA UCMR 5</li><li>Normalized ppt &amp; MCL exceedance matrix</li><li>Unlisted EPA ECHO / NAICS proximity scores</li><li>Delivered as JSON, CSV, and HTML brief</li></ul><a class="btn btn-secondary" href="mailto:hello@plumegraph.com?subject=PlumeGraph%2025-Site%20Pilot%20Request">Request Free Pilot</a></div>
+          <div class="pricing-col pricing-col-featured"><span class="tier-label">Growth API</span><div class="tier-price"><span class="tier-amount">$1.00</span><span class="tier-unit">/ parcel</span></div><p class="tier-desc">Self-serve batch API for Phase I workflows, deal triage, and PLL underwriting.</p><ul class="tier-list"><li>Up to 500 parcels per synchronous API call</li><li>44K+ CWS &amp; 80K+ NCWS PWSID polygon joins</li><li>Full statute and ECHO facility provenance URLs</li><li>Pay-as-you-go metering; zero annual lock-in</li></ul><a class="btn btn-primary" href="mailto:hello@plumegraph.com?subject=PlumeGraph%20Growth%20API%20Access">Request API Key</a></div>
+          <div class="pricing-col"><span class="tier-label">Portfolio Monitor</span><div class="tier-price"><span class="tier-amount">Custom</span><span class="tier-unit">/ continuous</span></div><p class="tier-desc">Automated re-scoring and change alerts for CRE loan books and industrial REITs.</p><ul class="tier-list"><li>Webhook alerts on new MCL or state exceedances</li><li>Scheduled re-runs as state registries refresh</li><li>Bulk GeoParquet, PostGIS, or Snowflake delivery</li><li>Dedicated state expansion &amp; SLA terms</li></ul><a class="btn btn-secondary" href="mailto:hello@plumegraph.com?subject=PlumeGraph%20Portfolio%20Monitor%20Inquiry">Contact hello@plumegraph.com</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-inner"><div><strong style="color: var(--ink-primary);">PlumeGraph</strong> &middot; Parcel-Linked PFAS Liability &amp; Unlisted-Source API</div><div class="footer-links"><a href="#thresholds">Thresholds</a><a href="#api">API</a><a href="#benchmark">Benchmark</a><a href="mailto:hello@plumegraph.com">hello@plumegraph.com</a></div></div></div></footer>
+</body>
+</html>
