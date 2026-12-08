@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlumeGraph — Live PFAS Screening &amp; Threshold Workbench</title>
+  <meta name="plumegraph-release" content="v16">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>PlumeGraph — Interactive PFAS Screening &amp; Threshold Workbench</title>
   <meta name="description" content="Institutional parcel-linked PFAS liability screening, regulatory normalization, and unlisted-source attribution workbench for CRE lenders, Phase I ESA consultants, and PLL underwriters.">
   <style>
     :root {
@@ -328,6 +331,20 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--ink-primary);
+    }
+
+    .wb-notice {
+      padding: 9px 16px;
+      background-color: var(--paper-canvas);
+      border-bottom: 1px solid var(--rule-hairline);
+      border-left: 3px solid var(--accent-teal);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+    .wb-notice strong {
+      color: var(--ink-primary);
+      font-weight: 600;
     }
 
     .wb-grid {
@@ -852,6 +869,21 @@
       white-space: nowrap;
     }
     .prov-link:hover { color: var(--accent-teal-dark); }
+    .table-footnote {
+      margin: 10px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 92ch;
+    }
+    .calc-footnote {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-hairline);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
 
     /* Fee Schedule & EDR Savings Calculator (2-Pane Swiss Grid, NO 3-col cards) */
     .fee-grid {
@@ -986,30 +1018,54 @@
       color: var(--ink-secondary);
     }
 
-    /* Footer — single-row baseline on desktop */
+    /* Institutional Legal Footer */
     .site-footer {
-      padding: 22px 0 28px;
-      background-color: var(--paper-canvas);
+      padding: 24px 0 30px;
+      background-color: var(--surface-stone);
+      border-top: 1px solid var(--rule-hairline);
       font-size: 12.5px;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
     }
-    .footer-inner {
+    .footer-top {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 16px 28px;
+      gap: 12px 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-hairline);
     }
-    .footer-brand { white-space: nowrap; }
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-family: var(--font-mono);
-      font-size: 12px;
+    .footer-brand {
+      font-size: 12.5px;
       color: var(--ink-secondary);
       white-space: nowrap;
     }
-    .footer-links a:hover { color: var(--ink-primary); }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 13px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+    .footer-links a {
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-color: var(--rule-strong);
+      text-underline-offset: 2px;
+    }
+    .footer-links a:hover {
+      color: var(--accent-teal);
+      text-decoration-color: var(--accent-teal);
+    }
+    .footer-disclosure {
+      margin: 12px 0 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 105ch;
+    }
 
 
     .detail-tab-btn:focus-visible,
@@ -1071,7 +1127,7 @@
       }
       .bullet-val { text-align: left; }
       .calc-metrics { grid-template-columns: 1fr; }
-      .footer-inner {
+      .footer-top {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
@@ -1088,7 +1144,6 @@
       margin: 20px;
     }
   </style>
-  <meta name="plumegraph-release" content="v15">
 </head>
 <body>
 
@@ -1103,6 +1158,7 @@
           <li><a href="#workbench">Workbench</a></li>
           <li><a href="#thresholds">Regulatory Matrix</a></li>
           <li><a href="#pricing">Fee Schedule</a></li>
+          <li><a href="legal.html">Legal &amp; Governance</a></li>
         </ul>
       </nav>
       <a class="btn btn-primary" href="mailto:hello@plumegraph.com?subject=PlumeGraph%2025-Site%20Pilot%20Request">Request 25-Site Pilot</a>
@@ -1136,7 +1192,7 @@
     </section>
 
     <!-- ABOVE-THE-FOLD INTERACTIVE WORKBENCH -->
-    <section id="workbench" class="workbench-section" aria-label="Live PFAS Screening Workbench">
+    <section id="workbench" class="workbench-section" aria-label="Interactive PFAS Screening Workbench">
       <div class="container">
         <div class="workbench-frame">
           <div class="wb-topbar">
@@ -1156,16 +1212,20 @@
               </div>
               <div class="wb-kpi">
                 <span class="wb-kpi-label">Unlisted-Source Score</span>
-                <span class="wb-kpi-val" id="wb-score">71.2</span>
+                <span class="wb-kpi-val" id="wb-score">63.4</span>
               </div>
             </div>
+          </div>
+
+          <div class="wb-notice" role="note" aria-label="Illustrative benchmark and non-reliance notice">
+            <strong>Illustrative Benchmark Scenarios:</strong> The five workbench parcels and schematic buffer diagrams below are illustrative benchmark scenarios—not live property findings, hydrogeologic plume models, or ASTM E1527-21 / 40 CFR Part 312 All Appropriate Inquiries (AAI) determinations. <a class="prov-link" href="legal.html#disclaimer">Reliance Disclaimer</a>
           </div>
 
           <div class="wb-grid">
             <!-- LEFT RAIL: 5-Asset Selector + Custom Threshold Simulator -->
             <div class="wb-rail">
               <div class="rail-block-head">
-                <span>Portfolio Sample (5 Parcels)</span>
+                <span>Illustrative Benchmarks (5 Scenarios)</span>
                 <span class="rail-block-sub">Select to inspect</span>
               </div>
               <ul class="parcel-list" id="parcel-list" role="listbox" aria-label="Portfolio parcels">
@@ -1263,7 +1323,7 @@
                     <select id="sim-state" class="sim-select">
                       <option value="NJ" selected>New Jersey (NJDEP)</option>
                       <option value="MI">Michigan (MI EGLE)</option>
-                      <option value="NY">New York (NYSDEC)</option>
+                      <option value="NY">New York (NYSDOH / NYSDEC)</option>
                       <option value="PA">Pennsylvania (PADEP)</option>
                       <option value="CA">California (CA SWRCB)</option>
                     </select>
@@ -1286,11 +1346,11 @@
             <div class="wb-viewport">
               <div class="spatial-pane">
                 <div class="spatial-header">
-                  <span class="spatial-title">Spatial Plume &amp; ASTM E1527-21 Buffer Geometry</span>
+                  <span class="spatial-title">Schematic Proximity &amp; Search Buffer Diagram</span>
                   <span class="spatial-pwsid" id="spatial-pwsid-label">PWSID NJ0238001 (VEOLIA WATER NJ) | Boundary Tier 1</span>
                 </div>
                 <div class="spatial-svg-wrap">
-                  <svg id="spatial-svg" class="spatial-svg" viewBox="0 0 680 300" role="img" aria-label="Parcel boundary, PWSID service-area overlay, ASTM search rings, and ECHO/NAICS industrial emitters">
+                  <svg id="spatial-svg" class="spatial-svg" viewBox="0 0 680 300" role="img" aria-label="Illustrative parcel boundary, PWSID service-area overlay, 250m / 500m / 1,609m proximity rings, and ECHO/NAICS industrial emitters">
                     <defs>
                       <pattern id="pwsid-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                         <line x1="0" y1="0" x2="0" y2="8" stroke="#9CA3AF" stroke-width="1.2" opacity="0.55" />
@@ -1331,7 +1391,7 @@
                 <div class="spatial-legend">
                   <span class="legend-item"><span class="legend-swatch" style="background:#0F766E;"></span>Parcel Boundary</span>
                   <span class="legend-item"><span class="legend-swatch" style="background:repeating-linear-gradient(45deg,#E5E2DC,#E5E2DC 2px,#FFFFFF 2px,#FFFFFF 5px);border:1px solid #9CA3AF;"></span>PWSID Service Area</span>
-                  <span class="legend-item"><span class="legend-swatch" style="border:1px dashed #6B7280;background:transparent;"></span>250m / 500m / 1,609m ASTM Rings</span>
+                  <span class="legend-item"><span class="legend-swatch" style="border:1px dashed #6B7280;background:transparent;"></span>250m / 500m / 1,609m Proximity Rings</span>
                   <span class="legend-item"><span class="legend-swatch" style="background:#991B1B;border-radius:50%;"></span>ECHO / NAICS Emitter</span>
                 </div>
               </div>
@@ -1404,7 +1464,7 @@
     <section id="thresholds" class="section section-stone" aria-labelledby="thresholds-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="thresholds-heading">Multi-Jurisdiction Regulatory Matrix &amp; ASTM E1527-21 Triage</h2>
+          <h2 id="thresholds-heading">Multi-Jurisdiction Regulatory Matrix &amp; Illustrative Screening Triage</h2>
           <p class="section-desc">
             Detections and statutory limits normalize to <span class="mono">ppt (ng/L)</span> under ruleset <span class="mono">2026-12-01</span>, separating enforceable Federal and State MCLs from advisory notification and response levels.
           </p>
@@ -1425,7 +1485,7 @@
                 <th>Category</th>
                 <th>Analyte Scope</th>
                 <th class="num">Limit (ppt)</th>
-                <th>ASTM E1527-21 Triage</th>
+                <th>Illustrative Screening Triage (Non-AAI)</th>
                 <th>Provenance</th>
               </tr>
             </thead>
@@ -1435,7 +1495,7 @@
                 <td>Federal</td>
                 <td class="mono">PFOA, PFOS</td>
                 <td class="num">4.0</td>
-                <td>REC / CERCLA Liability Floor</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas" target="_blank" rel="noopener noreferrer">epa.gov</a></td>
               </tr>
               <tr data-cat="FEDERAL">
@@ -1443,7 +1503,7 @@
                 <td>Federal</td>
                 <td class="mono">PFHxS, PFNA, HFPO-DA</td>
                 <td class="num">10.0</td>
-                <td>BER / Watchlist (HI 1.0)</td>
+                <td>Watchlist / Proposed Rescission (HI 1.0)</td>
                 <td><a class="prov-link" href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas" target="_blank" rel="noopener noreferrer">epa.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
@@ -1451,7 +1511,7 @@
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFOA</td>
                 <td class="num">14.0</td>
-                <td>REC if &ge; 4.0 ppt (Fed governs)</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://dep.nj.gov/pfas/standards/" target="_blank" rel="noopener noreferrer">dep.nj.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
@@ -1459,7 +1519,7 @@
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFOS, PFNA</td>
                 <td class="num">13.0</td>
-                <td>REC / State GWQS Trigger</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://dep.nj.gov/pfas/standards/" target="_blank" rel="noopener noreferrer">dep.nj.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
@@ -1467,7 +1527,7 @@
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFNA</td>
                 <td class="num">6.0</td>
-                <td>REC / Binding State Action</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://www.michigan.gov/pfasresponse/drinking-water/mcl" target="_blank" rel="noopener noreferrer">michigan.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
@@ -1475,7 +1535,7 @@
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFOA</td>
                 <td class="num">8.0</td>
-                <td>REC if &ge; 4.0 ppt (Fed governs)</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://www.michigan.gov/pfasresponse/drinking-water/mcl" target="_blank" rel="noopener noreferrer">michigan.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
@@ -1483,7 +1543,7 @@
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFOS</td>
                 <td class="num">16.0</td>
-                <td>REC if &ge; 4.0 ppt (Fed governs)</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://www.michigan.gov/pfasresponse/drinking-water/mcl" target="_blank" rel="noopener noreferrer">michigan.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
@@ -1491,23 +1551,23 @@
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFHxS</td>
                 <td class="num">51.0</td>
-                <td>REC / State MCL Trigger</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://www.michigan.gov/pfasresponse/drinking-water/mcl" target="_blank" rel="noopener noreferrer">michigan.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
-                <td><strong>NYSDEC</strong><span class="cell-sub">New York</span></td>
+                <td><strong>NYSDOH (MCL) / NYSDEC</strong><span class="cell-sub">New York (10 NYCRR Subpart 5-1)</span></td>
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFOA, PFOS</td>
                 <td class="num">10.0</td>
-                <td>REC if &ge; 4.0 ppt (Fed governs)</td>
-                <td><a class="prov-link" href="https://dec.ny.gov/environmental-protection/water/water-quality/pfas" target="_blank" rel="noopener noreferrer">dec.ny.gov</a></td>
+                <td>Potential REC Indicator (EP Review Required)</td>
+                <td><a class="prov-link" href="https://www.health.ny.gov/environmental/water/drinking/emerging_pfas_publicwater.htm" target="_blank" rel="noopener noreferrer">health.ny.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
                 <td><strong>PADEP</strong><span class="cell-sub">Pennsylvania</span></td>
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFOA</td>
                 <td class="num">14.0</td>
-                <td>REC if &ge; 4.0 ppt (Fed governs)</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water/pfas-in-pa.html" target="_blank" rel="noopener noreferrer">pa.gov</a></td>
               </tr>
               <tr data-cat="STATE_MCL">
@@ -1515,7 +1575,7 @@
                 <td>Enforceable State MCL</td>
                 <td class="mono">PFOS</td>
                 <td class="num">18.0</td>
-                <td>REC if &ge; 4.0 ppt (Fed governs)</td>
+                <td>Potential REC Indicator (EP Review Required)</td>
                 <td><a class="prov-link" href="https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water/pfas-in-pa.html" target="_blank" rel="noopener noreferrer">pa.gov</a></td>
               </tr>
               <tr data-cat="ADVISORY">
@@ -1539,7 +1599,7 @@
                 <td>Advisory NL/RL</td>
                 <td class="mono">PFOA, PFHxS</td>
                 <td class="num">10.0</td>
-                <td>CRITICAL / Source Removal</td>
+                <td>HIGH / Utility Action or Notice (&sect; 116378)</td>
                 <td><a class="prov-link" href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/pfoa_pfos.html" target="_blank" rel="noopener noreferrer">waterboards.ca.gov</a></td>
               </tr>
               <tr data-cat="ADVISORY">
@@ -1547,12 +1607,15 @@
                 <td>Advisory NL/RL</td>
                 <td class="mono">PFOS</td>
                 <td class="num">40.0</td>
-                <td>CRITICAL / Source Removal</td>
+                <td>HIGH / Utility Action or Notice (&sect; 116378)</td>
                 <td><a class="prov-link" href="https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/pfoa_pfos.html" target="_blank" rel="noopener noreferrer">waterboards.ca.gov</a></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="table-footnote">
+          <strong>Media Scope Note:</strong> Safe Drinking Water Act (SDWA) Maximum Contaminant Levels (MCLs) and California advisory Notification/Response Levels govern public drinking-water systems—not parcel-level soil or groundwater remediation limits. Illustrative screening triage flags do not constitute ASTM E1527-21 / 40 CFR Part 312 All Appropriate Inquiries determinations and require independent review by a Qualified Environmental Professional. See <a class="prov-link" href="legal.html#thresholds">Regulatory Threshold Methodology</a>.
+        </p>
       </div>
     </section>
 
@@ -1583,19 +1646,24 @@
               </div>
             </div>
 
-            <div class="calc-metrics">
-              <div>
-                <span class="calc-stat-label">Static EDR ($375/site)</span>
-                <span class="calc-stat-val" id="calc-edr-cost">$93,750</span>
+            <div>
+              <div class="calc-metrics">
+                <div>
+                  <span class="calc-stat-label">Static EDR ($375/site)*</span>
+                  <span class="calc-stat-val" id="calc-edr-cost">$93,750</span>
+                </div>
+                <div>
+                  <span class="calc-stat-label">PlumeGraph API ($1/parcel)</span>
+                  <span class="calc-stat-val" id="calc-pg-cost">$225</span>
+                </div>
+                <div>
+                  <span class="calc-stat-label">Net Savings</span>
+                  <span class="calc-stat-val savings" id="calc-savings">$93,525 (99.8%)</span>
+                </div>
               </div>
-              <div>
-                <span class="calc-stat-label">PlumeGraph API ($1/parcel)</span>
-                <span class="calc-stat-val" id="calc-pg-cost">$225</span>
-              </div>
-              <div>
-                <span class="calc-stat-label">Net Savings</span>
-                <span class="calc-stat-val savings" id="calc-savings">$93,525 (99.8%)</span>
-              </div>
+              <p class="calc-footnote">
+                *Illustrative portfolio pre-screening cost comparison only. PlumeGraph is a desktop pre-screening complement and does not replace an ASTM E1527-21 Phase I ESA, 40 CFR Part 312 All Appropriate Inquiries, or a commercial EDR regulatory database package.
+              </p>
             </div>
           </div>
 
@@ -1633,17 +1701,24 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-inner">
+      <div class="footer-top">
         <div class="footer-brand">
-          <strong style="color: var(--ink-primary);">PlumeGraph</strong> — Parcel-Linked PFAS Liability &amp; Unlisted-Source API
+          <strong style="color: var(--ink-primary);">PlumeGraph</strong> — Parcel-Linked PFAS Screening &amp; Regulatory Workbench
         </div>
-        <div class="footer-links">
-          <a href="#workbench">Workbench</a>
-          <a href="#thresholds">Thresholds</a>
-          <a href="#pricing">Fee Schedule</a>
+        <nav class="footer-links" aria-label="Legal and governance navigation">
+          <a href="legal.html#privacy">Privacy Policy</a>
+          <a href="legal.html#terms">Terms of Use</a>
+          <a href="legal.html#disclaimer">Reliance Disclaimer</a>
+          <a href="legal.html#licensing">Data Sources &amp; Licensing</a>
+          <a href="legal.html#methodology">Methodology &amp; Limitations</a>
+          <a href="legal.html#corrections">Data Corrections</a>
+          <a href="legal.html#accessibility">Accessibility</a>
           <a href="mailto:hello@plumegraph.com">hello@plumegraph.com</a>
-        </div>
+        </nav>
       </div>
+      <p class="footer-disclosure">
+        PlumeGraph is an informational pre-screening tool and does not provide legal, underwriting, or ASTM E1527-21 / 40 CFR Part 312 All Appropriate Inquiries (AAI) determinations, nor does it replace a Qualified Environmental Professional. This static site sets zero cookies, uses zero browser storage, and loads zero third-party analytics or external CDNs.
+      </p>
     </div>
   </footer>
 
@@ -1660,7 +1735,7 @@
           maxPpt: 18.0,
           maxLabel: "18.0 ppt",
           fedRatio: "4.50x",
-          score: 74.8,
+          score: 66.1,
           pwsid: "CA1910067",
           pwsName: "RANCHO DOMINGUEZ WATER",
           boundaryTier: 1,
@@ -1674,8 +1749,7 @@
           decomp: {
             sectorWeight: 42.0,
             distanceDecay: 24.1,
-            hydroFactor: 8.7,
-            total: 74.8,
+            total: 66.1,
             regStandard: "CA RL 10.0 ppt / EPA MCL 4.0 ppt",
             regStatus: "CRITICAL (4.50x Federal, 1.80x CA RL)"
           },
@@ -1691,7 +1765,7 @@
           maxPpt: 11.4,
           maxLabel: "11.4 ppt",
           fedRatio: "2.85x",
-          score: 71.2,
+          score: 63.4,
           pwsid: "NJ0238001",
           pwsName: "VEOLIA WATER NJ",
           boundaryTier: 1,
@@ -1704,8 +1778,7 @@
           decomp: {
             sectorWeight: 42.0,
             distanceDecay: 21.4,
-            hydroFactor: 7.8,
-            total: 71.2,
+            total: 63.4,
             regStandard: "EPA MCL 4.0 ppt / NJDEP MCL 14.0 ppt",
             regStatus: "HIGH (2.85x Federal, 0.81x NJDEP)"
           },
@@ -1721,7 +1794,7 @@
           maxPpt: 7.2,
           maxLabel: "7.2 ppt",
           fedRatio: "1.20x (MI)",
-          score: 44.3,
+          score: 39.5,
           pwsid: "MI0002790",
           pwsName: "GRAND RAPIDS WATER",
           boundaryTier: 1,
@@ -1734,8 +1807,7 @@
           decomp: {
             sectorWeight: 28.0,
             distanceDecay: 11.5,
-            hydroFactor: 4.8,
-            total: 44.3,
+            total: 39.5,
             regStandard: "MI EGLE PFNA 6.0 ppt / HI 1.0",
             regStatus: "HIGH (1.20x MI MCL)"
           },
@@ -1751,7 +1823,7 @@
           maxPpt: 3.1,
           maxLabel: "3.1 ppt",
           fedRatio: "0.78x",
-          score: 27.9,
+          score: 24.9,
           pwsid: "NJ1205001",
           pwsName: "MIDDLESEX WATER CO",
           boundaryTier: 1,
@@ -1764,8 +1836,7 @@
           decomp: {
             sectorWeight: 18.0,
             distanceDecay: 6.9,
-            hydroFactor: 3.0,
-            total: 27.9,
+            total: 24.9,
             regStandard: "EPA MCL 4.0 ppt / NJDEP MCL 14.0 ppt",
             regStatus: "MODERATE (0.78x Federal)"
           },
@@ -1781,7 +1852,7 @@
           maxPpt: 0.0,
           maxLabel: "< MRL",
           fedRatio: "0.00x",
-          score: 12.4,
+          score: 0.0,
           pwsid: "CA3610034",
           pwsName: "ONTARIO MUNICIPAL UTIL",
           boundaryTier: 1,
@@ -1791,9 +1862,8 @@
           emitters: [],
           decomp: {
             sectorWeight: 0.0,
-            distanceDecay: 4.2,
-            hydroFactor: 8.2,
-            total: 12.4,
+            distanceDecay: 0.0,
+            total: 0.0,
             regStandard: "EPA MCL 4.0 ppt / CA NL 4.0 ppt",
             regStatus: "LOW (Non-Detect)"
           },
@@ -1923,8 +1993,8 @@
             <table class="decomp-table">
               <tbody>
                 <tr><td>NAICS Sector Hazard Weight</td><td class="num">${p.decomp.sectorWeight.toFixed(1)}</td></tr>
-                <tr><td>Inverse-Distance Decay (ECHO)</td><td class="num">+${p.decomp.distanceDecay.toFixed(1)}</td></tr>
-                <tr><td>Hydrogeologic Gradient Factor</td><td class="num">+${p.decomp.hydroFactor.toFixed(1)}</td></tr>
+                <tr><td>Isotropic Haversine Distance Decay (ECHO)</td><td class="num">+${p.decomp.distanceDecay.toFixed(1)}</td></tr>
+                <tr><td>Hydrogeologic / Plume Modeling</td><td class="num">None (Isotropic Only)</td></tr>
                 <tr><td>Composite Unlisted-Source Score</td><td class="num">${p.decomp.total.toFixed(1)}</td></tr>
               </tbody>
             </table>
@@ -2064,7 +2134,7 @@
       const STATE_LIMITS = {
         NJ: { name: "NJDEP MCL", PFOA: 14.0, PFOS: 13.0, PFNA: 13.0, PFHxS: null, "HFPO-DA": null },
         MI: { name: "MI EGLE MCL", PFOA: 8.0, PFOS: 16.0, PFNA: 6.0, PFHxS: 51.0, "HFPO-DA": 370.0 },
-        NY: { name: "NYSDEC MCL", PFOA: 10.0, PFOS: 10.0, PFNA: null, PFHxS: null, "HFPO-DA": null },
+        NY: { name: "NYSDOH MCL", PFOA: 10.0, PFOS: 10.0, PFNA: null, PFHxS: null, "HFPO-DA": null },
         PA: { name: "PADEP MCL", PFOA: 14.0, PFOS: 18.0, PFNA: null, PFHxS: null, "HFPO-DA": null },
         CA: {
           name: "CA SWRCB",
